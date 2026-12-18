@@ -48,6 +48,35 @@ it('can solve the exception when the controller name contains a digit', function
         ->and($provider->getSolutions($exception)[0]->getSolutionTitle())->toEqual('`App\Http\Controllers\Api\V2\UserController` was not found.');
 });
 
+it('can solve the exception with PHP identifier characters', function (string $controller) {
+    $exception = getInvalidRouteActionException($controller);
+
+    $provider = app(InvalidRouteActionSolutionProvider::class);
+
+    expect($provider->canSolve($exception))->toBeTrue()
+        ->and($provider->getSolutions($exception)[0]->getSolutionTitle())->toEqual("`{$controller}` was not found.");
+})->with([
+    '\\App\\_Api2\\_User_Controller',
+    'Équipe\\Contrôleur2',
+    "App\\Controller\x80\xff",
+]);
+
+it('does not solve malformed controller references', function (string $controller) {
+    $provider = app(InvalidRouteActionSolutionProvider::class);
+
+    expect($provider->canSolve(getInvalidRouteActionException($controller)))->toBeFalse();
+})->with([
+    '123',
+    '2Controller',
+    'App\\2Controller',
+    'App\\\\Controller',
+    'App\\',
+    '\\\\App\\Controller',
+    'Bad-Controller',
+    'Controller::method',
+    '',
+]);
+
 // Helpers
 function getInvalidRouteActionException(string $controller = 'TestTypooController'): UnexpectedValueException
 {
