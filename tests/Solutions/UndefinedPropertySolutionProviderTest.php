@@ -34,6 +34,14 @@ it('cannot recommend a property name when there is no similar property', functio
     expect($solution->getSolutionDescription())->toEqual('');
 });
 
+it('can recommend a property when the names contain digits and underscores', function () {
+    $exception = new ErrorException('Undefined property: Spatie\ErrorSolutions\Tests\TestClasses\Models\Oauth2Client::$client_nme');
+
+    $solution = (new UndefinedPropertySolutionProvider)->getSolutions($exception)[0];
+
+    expect($solution->getSolutionDescription())->toEqual('Did you mean Spatie\ErrorSolutions\Tests\TestClasses\Models\Oauth2Client::$client_name ?');
+});
+
 // Helpers
 function getUndefinedPropertyException(string $property = 'colro'): ErrorException
 {

@@ -11,7 +11,7 @@ use Throwable;
 
 class UndefinedPropertySolutionProvider implements HasSolutionsForThrowable
 {
-    protected const REGEX = '/([a-zA-Z\\\\]+)::\$([a-zA-Z]+)/m';
+    protected const REGEX = '/([\w\\\\\x80-\xff]+)::\$([\w\x80-\xff]+)/m';
     protected const MINIMUM_SIMILARITY = 80;
 
     public function canSolve(Throwable $throwable): bool
