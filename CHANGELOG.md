@@ -2,6 +2,17 @@
 
 All notable changes to `error-solutions` will be documented in this file.
 
+## 2.0.6 - 2026-12-18
+
+### What’s changed
+
+* Fix missing error-solution suggestions for class, method and property names containing digits, underscores or non-ASCII bytes by @codemaster844 in https://github.com/spatie/error-solutions/pull/58.
+* Validate each identifier and namespace segment, rejecting digit-leading names and malformed references instead of matching partial names.
+
+This patch is based on `2.0.5` and contains only #58 and its identifier-boundary regression coverage. Other unreleased runtime changes on `main` are excluded.
+
+**Full changelog**: https://github.com/spatie/error-solutions/compare/2.0.5...2.0.6
+
 ## 2.0.5 - 2026-02-27
 
 Add support for Livewire 4 and Laravel 13
@@ -23,7 +34,7 @@ Add support for Livewire 4 and Laravel 13
 ### What's Changed
 
 * Added Symfony 8 support to all symfony/* packages. by @thecaliskan in https://github.com/spatie/error-solutions/pull/40
-* Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/spatie/error-solutions/pull/41
+* Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/spatie/error-solutions/pull/41
 
 ### New Contributors
 
@@ -37,8 +48,8 @@ Add support for Livewire 4 and Laravel 13
 
 * Update issue template by @AlexVanderbist in https://github.com/spatie/error-solutions/pull/36
 * Update MissingViteManifestSolutionProvider.php to include bun by @fylzero in https://github.com/spatie/error-solutions/pull/39
-* Bump stefanzweifel/git-auto-commit-action from 5 to 7 by @dependabot[bot] in https://github.com/spatie/error-solutions/pull/37
-* Bump actions/checkout from 4 to 5 by @dependabot[bot] in https://github.com/spatie/error-solutions/pull/35
+* Bump stefanzweifel/git-auto-commit-action from 5 to 7 by @dependabot\[bot\] in https://github.com/spatie/error-solutions/pull/37
+* Bump actions/checkout from 4 to 5 by @dependabot\[bot\] in https://github.com/spatie/error-solutions/pull/35
 
 ### New Contributors
 
