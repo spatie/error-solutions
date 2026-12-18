@@ -12,7 +12,7 @@ use UnexpectedValueException;
 
 class InvalidRouteActionSolutionProvider implements HasSolutionsForThrowable
 {
-    protected const REGEX = '/\[([\w\\\\\x80-\xff]+)\]/m';
+    protected const REGEX = '/\[(\\\\?[a-zA-Z_\x80-\xff][\w\x80-\xff]*(?:\\\\[a-zA-Z_\x80-\xff][\w\x80-\xff]*)*)\]/';
 
     public function canSolve(Throwable $throwable): bool
     {
