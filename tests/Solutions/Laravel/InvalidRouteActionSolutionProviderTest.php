@@ -39,6 +39,15 @@ it('wont recommend another controller class if the names are too different', fun
     expect(Str::contains($solution->getSolutionDescription(), 'Did you mean `TestTypoController`'))->toBeFalse();
 });
 
+it('can solve the exception when the controller name contains a digit', function () {
+    $exception = getInvalidRouteActionException('App\Http\Controllers\Api\V2\UserController');
+
+    $provider = app(InvalidRouteActionSolutionProvider::class);
+
+    expect($provider->canSolve($exception))->toBeTrue()
+        ->and($provider->getSolutions($exception)[0]->getSolutionTitle())->toEqual('`App\Http\Controllers\Api\V2\UserController` was not found.');
+});
+
 // Helpers
 function getInvalidRouteActionException(string $controller = 'TestTypooController'): UnexpectedValueException
 {
